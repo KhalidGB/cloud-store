@@ -40,7 +40,7 @@
   --ok:#4ade80;--err:#f87171;
   color-scheme:dark
 }
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px);scroll-behavior:smooth}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 136px);scroll-behavior:smooth}
 body{background:var(--bg);color:var(--fg);font-family:'Readex Pro',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;overflow-x:hidden;transition:background .5s,color .5s;-webkit-font-smoothing:antialiased;line-height:1.6}
 body.locked{overflow:hidden}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay;z-index:50;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -103,7 +103,7 @@ nav.glass{position:fixed;top:calc(env(safe-area-inset-top,0px) + 46px);left:50%;
 .lens{position:absolute;left:0;top:0;width:clamp(100px,19vw,150px);aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:2;backdrop-filter:blur(4px) saturate(2) brightness(1.3) contrast(1.1);-webkit-backdrop-filter:blur(4px) saturate(2) brightness(1.3) contrast(1.1);background:radial-gradient(circle at 30% 25%,var(--g1),transparent 55%);border:1px solid var(--st);box-shadow:inset 0 0 34px var(--g2),inset 7px 9px 16px var(--g1),0 24px 44px var(--sh);animation:fade 1.2s 1.2s both}
 
 /* Sections */
-section{width:min(1200px,calc(100% - 32px));margin:0 auto;padding-top:110px;scroll-margin-top:100px}
+section{width:min(1200px,calc(100% - 32px));margin:0 auto;padding-top:110px;scroll-margin-top:136px}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 h2{font-size:clamp(34px,5vw,60px);font-weight:600;letter-spacing:-.02em;line-height:1.18}
@@ -115,7 +115,9 @@ h2{font-size:clamp(34px,5vw,60px);font-weight:600;letter-spacing:-.02em;line-hei
 .ch.on{background:var(--fg);color:var(--bg);border-color:transparent;font-weight:600}
 
 /* Product grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:34px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{padding:12px;animation:pop .65s cubic-bezier(.2,.8,.2,1) both;transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 @keyframes pop{from{opacity:0;transform:translateY(22px) scale(.96)}}
 .card:hover{transform:translateY(-7px)}
@@ -188,7 +190,7 @@ footer .f-links a:hover{color:var(--fg)}
 .sh-hd small{color:var(--mu);font-size:12px}
 .x-btn{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--st);background:var(--g2);display:grid;place-items:center;font-size:15px;transition:.25s}
 .x-btn:hover{background:var(--g1);transform:rotate(90deg)}
-.sh-body{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px 0}
+.sh-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:10px;padding:14px 2px}
 .ci{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;border-radius:18px;border:1px solid var(--st);background:var(--g2)}
 .ci-m{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
 .ci-m b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -228,9 +230,9 @@ footer .f-links a:hover{color:var(--fg)}
 
 /* Checkout Form */
 .form-grid{display:grid;gap:12px}
-.fg{display:grid;gap:5px}
+.fg{display:grid;gap:5px;min-width:0}
 .fg label{font-size:13px;color:var(--mu)}
-.fg input,.fg select,.fg textarea{width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--st);background:var(--g2);font-size:14px;outline:none;transition:.25s}
+.fg input,.fg select,.fg textarea{width:100%;min-width:0;padding:12px 16px;border-radius:14px;border:1px solid var(--st);background:var(--g2);font-size:14px;outline:none;transition:.25s}
 .fg select option{background:var(--bg);color:var(--fg)}
 .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--fg)}
 .fg-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -758,9 +760,9 @@ function submitOrder(e){
 
   const {items,sub,ship,total}=cartTotals();
   const code='CLD-'+Math.floor(1000+Math.random()*9000);
-  const lines=items.map(x=>`• ${x.p.ar} (${x.size}) × ${x.qty} = ${x.p.price*x.qty} ج.م`).join('\n');
-  const payLbl=payMethod==='cod'?'الدفع عند الاستلام':'إنستاباي';
-  const waMsg=encodeURIComponent(`طلب جديد من Cloud | كلاود\nرقم الطلب: ${code}\n\nالاسم: ${name}\nالموبايل: ${phone}\nالمحافظة: ${gov}\nالعنوان: ${addr}\nالدفع: ${payLbl}\n\nالمنتجات:\n${lines}\n\nالمجموع: ${sub} ج.م\nالشحن: ${ship===0?'مجاني':ship+' ج.م'}\nالإجمالي: ${total} ج.م`);
+  const waMsg=L==='ar'
+    ?encodeURIComponent(`طلب جديد من Cloud | كلاود\nرقم الطلب: ${code}\n\nالاسم: ${name}\nالموبايل: ${phone}\nالمحافظة: ${gov}\nالعنوان: ${addr}\nالدفع: ${payMethod==='cod'?'الدفع عند الاستلام':'إنستاباي'}\n\nالمنتجات:\n${items.map(x=>`• ${x.p.ar} (${x.size}) × ${x.qty} = ${x.p.price*x.qty} ج.م`).join('\n')}\n\nالمجموع: ${sub} ج.م\nالشحن: ${ship===0?'مجاني':ship+' ج.م'}\nالإجمالي: ${total} ج.م`)
+    :encodeURIComponent(`New order from Cloud | كلاود\nOrder ID: ${code}\n\nName: ${name}\nPhone: ${phone}\nGovernorate: ${gov}\nAddress: ${addr}\nPayment: ${payMethod==='cod'?'Cash on delivery':'InstaPay'}\n\nItems:\n${items.map(x=>`• ${x.p.en} (${x.size}) × ${x.qty} = ${x.p.price*x.qty} EGP`).join('\n')}\n\nSubtotal: ${sub} EGP\nShipping: ${ship===0?'Free':ship+' EGP'}\nTotal: ${total} EGP`);
 
   // Clear cart after confirming
   Object.keys(cart).forEach(k=>delete cart[k]);
