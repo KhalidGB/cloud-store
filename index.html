@@ -244,6 +244,47 @@ footer .f-links a:hover{color:var(--fg)}
 .done-ico{width:64px;height:64px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:30px}
 .done-code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:15px;padding:6px 14px;border-radius:99px;border:1px solid var(--st);background:var(--g2);letter-spacing:.08em}
 
+/* Hero trust strip & scroll cue */
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:26px;font-size:13px;color:var(--mu);animation:fade 1.2s 1.25s both}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px}
+.hero-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--fg);opacity:.5}
+.scroll-cue{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);left:50%;transform:translateX(-50%);z-index:2;display:grid;place-items:center;width:34px;height:52px;border-radius:99px;border:1px solid var(--st);background:var(--g2);color:var(--mu);transition:.3s;animation:fade 1.4s 1.5s both}
+.scroll-cue:hover{color:var(--fg);border-color:var(--fg)}
+.scroll-cue i{display:block;width:3px;height:9px;border-radius:99px;background:currentColor;animation:scDot 1.8s ease-in-out infinite}
+@keyframes scDot{0%{transform:translateY(-7px);opacity:0}35%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+
+/* Collection toolbar extras */
+.col-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sort-sel{padding:9px 14px;border-radius:99px;border:1px solid var(--st);background:var(--g2);color:var(--fg);font-size:13px;outline:none;cursor:pointer;transition:.25s}
+.sort-sel:hover,.sort-sel:focus{border-color:var(--fg)}
+.sort-sel option{background:var(--bg);color:var(--fg)}
+.cnt-pill{font-size:12px;color:var(--mu);padding:6px 12px;border-radius:99px;border:1px solid var(--st);background:var(--g2)}
+.sg-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);text-decoration:underline;text-underline-offset:4px;transition:.2s}
+.sg-btn:hover{color:var(--fg)}
+
+/* Size guide table */
+.sg-tbl{width:100%;border-collapse:collapse;font-size:13px;text-align:center}
+.sg-tbl th,.sg-tbl td{padding:11px 8px;border-bottom:1px solid var(--st)}
+.sg-tbl th{font-weight:600;color:var(--fg);background:var(--g2)}
+.sg-tbl td{color:var(--mu)}
+.sg-tbl tbody tr:last-child td{border-bottom:0}
+.sg-tbl td:first-child{font-weight:600;color:var(--fg)}
+.sg-note{font-size:12px;color:var(--mu);text-align:center;padding-top:4px}
+
+/* Promo code row */
+.promo-row{display:flex;gap:8px;align-items:center}
+.promo-row input{flex:1;min-width:0;padding:10px 14px;border-radius:99px;border:1px solid var(--st);background:var(--g2);font-size:13px;outline:none;text-transform:uppercase;letter-spacing:.05em}
+.promo-row input:focus{border-color:var(--fg)}
+.promo-row .btn{padding:10px 18px;font-size:13px}
+.promo-hint{font-size:11px;color:var(--mu);display:flex;justify-content:space-between;align-items:center}
+.promo-hint b{color:var(--ok)}
+.disc-r{color:var(--ok);font-weight:600}
+
+/* Back to top button */
+.to-top{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);inset-inline-end:22px;z-index:28;width:44px;height:44px;border-radius:50%;border:1px solid var(--st);background:var(--g3);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--fg);display:grid;place-items:center;font-size:18px;box-shadow:0 12px 30px var(--sh);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:.3s}
+.to-top.on{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px) scale(1.06)}
+
 /* Mobile menu bar */
 .mob-bar{display:none}
 
@@ -277,50 +318,12 @@ footer .f-links a:hover{color:var(--fg)}
 <body>
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<!-- Apparel SVG Definitions -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <g id="tee">
-    <path d="M70 20 38 34 8 74l30 20 17-12v100h90V82l17 12 30-20-30-40-32-14q-30 28-60 0Z"/>
-    <path style="fill:none;stroke:var(--d)" d="M70 20q30 22 60 0"/>
-  </g>
-  <g id="tee-print">
-    <path d="M70 20 38 34 8 74l30 20 17-12v100h90V82l17 12 30-20-30-40-32-14q-30 28-60 0Z"/>
-    <path style="fill:none;stroke:var(--d)" d="M70 20q30 22 60 0"/>
-    <path style="fill:none;stroke:var(--d);stroke-width:2.5" d="M113 103H87a10 10 0 1 1 9.6-12.8h2.6a6.4 6.4 0 1 1 0 12.8Z"/>
-    <line style="stroke:var(--d);stroke-width:1.8;opacity:.65" x1="80" y1="118" x2="120" y2="118"/>
-  </g>
-  <g id="tee-stripe">
-    <path d="M70 20 38 34 8 74l30 20 17-12v100h90V82l17 12 30-20-30-40-32-14q-30 28-60 0Z"/>
-    <path style="fill:none;stroke:var(--d)" d="M70 20q30 22 60 0"/>
-    <path style="fill:none;stroke:var(--d);stroke-width:3;opacity:.55" d="M56 96h88M56 122h88M56 148h88"/>
-  </g>
-  <g id="hd">
-    <path d="M72 22q28-16 56 0l38 16 26 112-30 8-14-58v85H52V100l-14 58-30-8L34 38Z"/>
-    <path style="fill:none;stroke:var(--d)" d="M72 22q28 40 56 0M86 64v30M114 64v30"/>
-    <path style="fill:none;stroke:var(--d);opacity:.7" d="M70 132h60l-6 28H76Z"/>
-  </g>
-  <g id="zip">
-    <path d="M72 22q28-16 56 0l38 16 26 112-30 8-14-58v85H52V100l-14 58-30-8L34 38Z"/>
-    <path style="fill:none;stroke:var(--d)" d="M72 22q28 40 56 0M100 42v143"/>
-    <path style="fill:none;stroke:var(--d);stroke-width:2.5;stroke-dasharray:2 4" d="M100 46v136"/>
-    <path style="fill:none;stroke:var(--d);opacity:.7" d="M68 128h24v28H68ZM108 128h24v28h-24Z"/>
-  </g>
-  <g id="jk">
-    <path d="M72 22h56l38 18 26 110-30 8-14-58v85H52V100l-14 58-30-8L34 40Z"/>
-    <path style="fill:none;stroke:var(--d)" d="M72 22l28 24 28-24M100 46v139"/>
-    <path style="fill:none;stroke:var(--d);opacity:.7" d="M64 114h24M112 114h24M64 148h26M110 148h26"/>
-    <line style="stroke:var(--d);opacity:.45" x1="52" y1="172" x2="148" y2="172"/>
-  </g>
-</defs></svg>
-
 <!-- Announcement Marquee -->
 <div class="mq" id="mq" aria-label="شحن مجاني للطلبات فوق ١٥٠٠ جنيه">
   <div class="mq-t">
     <div class="mq-g">
       <span data-en="Free delivery on orders over 1,500 EGP">شحن مجاني للطلبات فوق ١٬٥٠٠ جنيه</span>
-      <span data-en="Delivery across Egypt in 2 work days">توصيل لكل محافظات مصر خلال يومين عمل</span>
-      <span data-en="Easy exchange within 7 days">استبدال سهل خلال ٧ أيام</span>
-      <span data-en="Free delivery on orders over 1,500 EGP">شحن مجاني للطلبات فوق ١٬٥٠٠ جنيه</span>
+      <span data-en="Use code CLOUD10 for 10% off">استخدم كود CLOUD10 لخصم ١٠٪</span>
       <span data-en="Delivery across Egypt in 2 work days">توصيل لكل محافظات مصر خلال يومين عمل</span>
       <span data-en="Easy exchange within 7 days">استبدال سهل خلال ٧ أيام</span>
     </div>
@@ -334,9 +337,9 @@ footer .f-links a:hover{color:var(--fg)}
     <span>Cloud</span>
   </a>
   <div class="links">
-    <a href="#shop" data-go="shop" data-en="Collection">المجموعة</a>
-    <a href="#about" data-go="about" data-en="Why Cloud">ليه كلاود</a>
-    <a href="#join" data-go="join" data-en="Join">اشترك</a>
+    <a href="#shop" data-go="shop" data-nav="shop" data-en="Collection">المجموعة</a>
+    <a href="#about" data-go="about" data-nav="about" data-en="Why Cloud">ليه كلاود</a>
+    <a href="#join" data-go="join" data-nav="join" data-en="Join">اشترك</a>
   </div>
   <div class="tools">
     <button class="ib" id="lg" aria-label="Switch language">EN</button>
@@ -357,6 +360,12 @@ footer .f-links a:hover{color:var(--fg)}
     <button class="btn s" data-go="shop" data-en="Shop the collection">تسوّق المجموعة</button>
     <button class="btn" data-go="about" data-en="Our story">حكايتنا</button>
   </div>
+  <div class="hero-meta">
+    <span data-en="100% Egyptian Cotton">قطن مصري ١٠٠٪</span>
+    <span data-en="2-Day Delivery">توصيل خلال يومين</span>
+    <span data-en="Code: CLOUD10 (10% off)">كود خصم: CLOUD10</span>
+  </div>
+  <a href="#shop" data-go="shop" class="scroll-cue" aria-label="Scroll to collection"><i></i></a>
 </header>
 
 <!-- Collection -->
@@ -364,9 +373,16 @@ footer .f-links a:hover{color:var(--fg)}
   <div class="hd">
     <div>
       <h2 data-en="The collection">المجموعة</h2>
-      <p class="sub" data-en="Six pieces, no fuss.">ست قطع، من غير تعقيد.</p>
+      <p class="sub"><span data-en="Six pieces, no fuss.">ست قطع، من غير تعقيد.</span> · <button type="button" class="sg-btn" id="sgOpen" data-en="Size guide">دليل المقاسات</button></p>
     </div>
-    <div class="fb" id="fb" role="tablist" aria-label="Filter collection"></div>
+    <div class="col-ctrl">
+      <div class="fb" id="fb" role="tablist" aria-label="Filter collection"></div>
+      <select class="sort-sel" id="sortSel" aria-label="Sort products">
+        <option value="featured" data-en="Featured">الأكثر تميزاً</option>
+        <option value="asc" data-en="Price: Low → High">السعر: الأقل أولاً</option>
+        <option value="desc" data-en="Price: High → Low">السعر: الأعلى أولاً</option>
+      </select>
+    </div>
   </div>
   <div class="grid" id="grid"></div>
 </section>
@@ -418,6 +434,9 @@ footer .f-links a:hover{color:var(--fg)}
   </div>
 </footer>
 
+<!-- Back to top -->
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
 <!-- Backdrop -->
 <div class="ov" id="ov"></div>
 
@@ -432,8 +451,14 @@ footer .f-links a:hover{color:var(--fg)}
   </div>
   <div class="sh-body" id="cItems"></div>
   <div class="sh-ft" id="cFoot">
+    <div class="promo-row">
+      <input id="promoIn" type="text" placeholder="كود الخصم (CLOUD10)" aria-label="Promo code">
+      <button type="button" class="btn" id="promoBtn" data-en="Apply">تطبيق</button>
+    </div>
+    <div class="promo-hint" id="promoHint"></div>
     <div class="ship" id="cShip"></div>
     <div class="bar"><i id="cBar"></i></div>
+    <div class="sub-r disc-r" id="cDiscRow" style="display:none"><span data-en="Discount (10%)">الخصم (١٠٪)</span><span id="cDisc"></span></div>
     <div class="sub-r"><span data-en="Subtotal">الإجمالي</span><b id="cSub"></b></div>
     <button class="btn s full" id="goChk" data-en="Checkout">اتمم الشراء</button>
   </div>
@@ -461,6 +486,37 @@ footer .f-links a:hover{color:var(--fg)}
     <button class="x-btn" id="qX" aria-label="Close">✕</button>
   </div>
   <div class="sh-body" id="qBody"></div>
+</aside>
+
+<!-- Size Guide Modal -->
+<aside class="sheet center glass" id="sgsheet" role="dialog" aria-modal="true" aria-labelledby="sgTitle">
+  <div class="sh-hd">
+    <div>
+      <h3 id="sgTitle" data-en="Size guide">دليل المقاسات</h3>
+      <small data-en="Relaxed & oversized fit (cm)">قصّة مريحة وأوفرسايز (سم)</small>
+    </div>
+    <button class="x-btn" id="sgX" aria-label="Close">✕</button>
+  </div>
+  <div class="sh-body">
+    <table class="sg-tbl">
+      <thead>
+        <tr>
+          <th data-en="Size">المقاس</th>
+          <th data-en="Chest">الصدر</th>
+          <th data-en="Length">الطول</th>
+          <th data-en="Shoulder">الكتف</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>S</td><td>56</td><td>68</td><td>52</td></tr>
+        <tr><td>M</td><td>59</td><td>70</td><td>54</td></tr>
+        <tr><td>L</td><td>62</td><td>73</td><td>56</td></tr>
+        <tr><td>XL</td><td>65</td><td>75</td><td>58</td></tr>
+        <tr><td>XXL</td><td>68</td><td>78</td><td>60</td></tr>
+      </tbody>
+    </table>
+    <p class="sg-note" data-en="Between sizes? Go down one size for a regular fit, or stay true to size for the signature Cloud drape.">لو بين مقاسين: اختار الأصغر لقصّة عادية، أو مقاسك الطبيعي للوك الأوفرسايز بتاع كلاود.</p>
+  </div>
 </aside>
 
 <!-- Checkout Modal -->
@@ -520,7 +576,7 @@ const P=[
 const GOVS_AR=['القاهرة','الجيزة','الإسكندرية','الدقهلية','الشرقية','الغربية','المنوفية','القليوبية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','مطروح'];
 const GOVS_EN=['Cairo','Giza','Alexandria','Dakahlia','Sharqia','Gharbia','Monufia','Qalyubia','Beheira','Kafr El Sheikh','Damietta','Port Said','Ismailia','Suez','Fayoum','Beni Suef','Minya','Asyut','Sohag','Qena','Luxor','Aswan','Red Sea','Matrouh'];
 
-let L='ar',F='all',tt,activeQv=null,qvSize='L',payMethod='cod';
+let L='ar',F='all',sortMode='featured',promoApplied=false,tt,activeQv=null,qvSize='L',payMethod='cod';
 const i=()=>L==='ar'?0:1;
 const money=p=>p.toLocaleString(L==='ar'?'ar-EG':'en-US')+(L==='ar'?' ج.م':' EGP');
 
@@ -565,13 +621,17 @@ function draw(){
     `<button class="ch ${F===k?'on':''}" role="tab" aria-selected="${F===k}" data-f="${k}">${c[i()]}</button>`
   ).join('');
 
-  $('#grid').innerHTML=P.filter(p=>F==='all'||p.cat===F).map((p,n)=>{
+  let list=P.filter(p=>F==='all'||p.cat===F);
+  if(sortMode==='asc')list=[...list].sort((a,b)=>a.price-b.price);
+  else if(sortMode==='desc')list=[...list].sort((a,b)=>b.price-a.price);
+
+  $('#grid').innerHTML=list.map((p,n)=>{
     const c=CAT[p.cat];
     const badge=p.badge?`<span class="tag-pill">${p.badge[i()]}</span>`:'';
     return `<article class="card glass" style="animation-delay:${n*.06}s">
       <div class="art" role="button" tabindex="0" data-qv="${p.id}" aria-label="${L==='ar'?'عرض التفاصيل: '+p.ar:'View details: '+p.en}">
         ${badge}
-        ${svgMarkup(p)}
+        ${svgMarkup(p,n<3)}
         <span class="qv-hint">${L==='ar'?'اختر المقاس':'Select size'}</span>
       </div>
       <div class="inf">
@@ -599,12 +659,14 @@ function cartTotals(){
   const items=cartEntries();
   const count=items.reduce((s,x)=>s+x.qty,0);
   const sub=items.reduce((s,x)=>s+x.p.price*x.qty,0);
-  const ship=sub===0?0:(sub>=FREE?0:SHIP_FEE);
-  return {items,count,sub,ship,total:sub+ship};
+  const discount=promoApplied?Math.round(sub*0.1):0;
+  const afterDisc=sub-discount;
+  const ship=sub===0?0:(afterDisc>=FREE?0:SHIP_FEE);
+  return {items,count,sub,discount,afterDisc,ship,total:afterDisc+ship};
 }
 
 function renderCart(){
-  const {items,count,sub}=cartTotals();
+  const {items,count,sub,discount,afterDisc}=cartTotals();
   $('#bd').textContent=count;
   $('#bd').classList.toggle('on',count>0);
   $('#cTitle').textContent=(L==='ar'?'شنطتك':'Your bag')+` (${count})`;
@@ -630,14 +692,22 @@ function renderCart(){
       <button class="btn s" data-go="shop">${L==='ar'?'استكشف المجموعة':'Explore the drop'}</button>
     </div>`;
 
-  $('#cSub').textContent=money(sub);
-  $('#cBar').style.width=Math.min(100,(sub/FREE)*100)+'%';
+  const discRow=$('#cDiscRow');
+  discRow.style.display=discount>0?'flex':'none';
+  $('#cDisc').textContent='-'+money(discount);
+  $('#promoHint').innerHTML=promoApplied
+    ?`<b>${L==='ar'?'✓ تم تفعيل خصم ١٠٪ (CLOUD10)':'✓ 10% discount applied (CLOUD10)'}</b><button type="button" class="sg-btn" id="rmPromo">${L==='ar'?'إزالة':'Remove'}</button>`
+    :`<span>${L==='ar'?'جرّب كود CLOUD10 لخصم ١٠٪':'Try code CLOUD10 for 10% off'}</span>`;
+  $('#promoIn').placeholder=L==='ar'?'كود الخصم (CLOUD10)':'Promo code (CLOUD10)';
+
+  $('#cSub').textContent=money(afterDisc);
+  $('#cBar').style.width=Math.min(100,(afterDisc/FREE)*100)+'%';
   const shipEl=$('#cShip');
-  const unlocked=sub>=FREE;
+  const unlocked=afterDisc>=FREE;
   shipEl.classList.toggle('free',unlocked);
   shipEl.innerHTML=unlocked
     ?`<span>${L==='ar'?'✓ الشحن مجاني مفتوح!':'✓ Free shipping unlocked!'}</span><span>${money(0)}</span>`
-    :`<span>${L==='ar'?`كمّل بـ ${money(FREE-sub)} للشحن المجاني`:`Add ${money(FREE-sub)} for free shipping`}</span><span>${Math.round(sub/FREE*100)}%</span>`;
+    :`<span>${L==='ar'?`كمّل بـ ${money(FREE-afterDisc)} للشحن المجاني`:`Add ${money(FREE-afterDisc)} for free shipping`}</span><span>${Math.round(afterDisc/FREE*100)}%</span>`;
 }
 
 function renderLikes(){
@@ -682,7 +752,7 @@ function renderQuickView(){
         <div class="qv-price">${money(p.price)}</div>
         <p class="qv-desc">${L==='ar'?p.descAr:p.descEn}</p>
         <div class="qv-meta">${meta}</div>
-        <div class="sz-label">${L==='ar'?'اختر المقاس':'Select size'}</div>
+        <div class="sz-label" style="display:flex;justify-content:space-between;align-items:center"><span>${L==='ar'?'اختر المقاس':'Select size'}</span><button type="button" class="sg-btn" data-sg="1">${L==='ar'?'دليل المقاسات':'Size guide'}</button></div>
         <div class="sizes">${szBtns}</div>
         <button class="btn s full" id="qvAdd">${L==='ar'?`أضف للشنطة · ${money(p.price)}`:`Add to bag · ${money(p.price)}`}</button>
       </div>
@@ -697,7 +767,7 @@ function openCheckout(){
 }
 
 function renderCheckout(){
-  const {sub,ship,total,count}=cartTotals();
+  const {sub,discount,ship,total,count}=cartTotals();
   const govs=(L==='ar'?GOVS_AR:GOVS_EN).map(g=>`<option value="${g}">${g}</option>`).join('');
   $('#chkTitle').textContent=L==='ar'?'إتمام الطلب':'Checkout';
   $('#chkBody').innerHTML=`
@@ -731,6 +801,7 @@ function renderCheckout(){
       </div>
       <div class="sh-ft" style="padding-top:12px">
         <div class="sub-r"><span>${L==='ar'?`المنتجات (${count})`:`Items (${count})`}</span><span>${money(sub)}</span></div>
+        ${discount>0?`<div class="sub-r disc-r"><span>${L==='ar'?'الخصم (CLOUD10)':'Discount (CLOUD10)'}</span><span>-${money(discount)}</span></div>`:''}
         <div class="sub-r"><span>${L==='ar'?'الشحن':'Shipping'}</span><span>${ship===0?(L==='ar'?'مجاني':'Free'):money(ship)}</span></div>
         <div class="sub-r total"><span>${L==='ar'?'الإجمالي النهائي':'Total'}</span><span>${money(total)}</span></div>
         <div class="err-txt" id="chkErr"></div>
@@ -752,14 +823,15 @@ function submitOrder(e){
   if(addr.length<5){err.textContent=L==='ar'?'اكتب العنوان بالتفصيل':'Please enter your full address';return}
   err.textContent='';
 
-  const {items,sub,ship,total}=cartTotals();
+  const {items,sub,discount,ship,total}=cartTotals();
   const code='CLD-'+Math.floor(1000+Math.random()*9000);
   const waMsg=L==='ar'
-    ?encodeURIComponent(`طلب جديد من Cloud | كلاود\nرقم الطلب: ${code}\n\nالاسم: ${name}\nالموبايل: ${phone}\nالمحافظة: ${gov}\nالعنوان: ${addr}\nالدفع: ${payMethod==='cod'?'الدفع عند الاستلام':'إنستاباي'}\n\nالمنتجات:\n${items.map(x=>`• ${x.p.ar} (${x.size}) × ${x.qty} = ${x.p.price*x.qty} ج.م`).join('\n')}\n\nالمجموع: ${sub} ج.م\nالشحن: ${ship===0?'مجاني':ship+' ج.م'}\nالإجمالي: ${total} ج.م`)
-    :encodeURIComponent(`New order from Cloud | كلاود\nOrder ID: ${code}\n\nName: ${name}\nPhone: ${phone}\nGovernorate: ${gov}\nAddress: ${addr}\nPayment: ${payMethod==='cod'?'Cash on delivery':'InstaPay'}\n\nItems:\n${items.map(x=>`• ${x.p.en} (${x.size}) × ${x.qty} = ${x.p.price*x.qty} EGP`).join('\n')}\n\nSubtotal: ${sub} EGP\nShipping: ${ship===0?'Free':ship+' EGP'}\nTotal: ${total} EGP`);
+    ?encodeURIComponent(`طلب جديد من Cloud | كلاود\nرقم الطلب: ${code}\n\nالاسم: ${name}\nالموبايل: ${phone}\nالمحافظة: ${gov}\nالعنوان: ${addr}\nالدفع: ${payMethod==='cod'?'الدفع عند الاستلام':'إنستاباي'}\n\nالمنتجات:\n${items.map(x=>`• ${x.p.ar} (${x.size}) × ${x.qty} = ${x.p.price*x.qty} ج.م`).join('\n')}\n\nالمجموع: ${sub} ج.م${discount>0?`\nالخصم (CLOUD10): -${discount} ج.م`:''}\nالشحن: ${ship===0?'مجاني':ship+' ج.م'}\nالإجمالي: ${total} ج.م`)
+    :encodeURIComponent(`New order from Cloud | كلاود\nOrder ID: ${code}\n\nName: ${name}\nPhone: ${phone}\nGovernorate: ${gov}\nAddress: ${addr}\nPayment: ${payMethod==='cod'?'Cash on delivery':'InstaPay'}\n\nItems:\n${items.map(x=>`• ${x.p.en} (${x.size}) × ${x.qty} = ${x.p.price*x.qty} EGP`).join('\n')}\n\nSubtotal: ${sub} EGP${discount>0?`\nDiscount (CLOUD10): -${discount} EGP`:''}\nShipping: ${ship===0?'Free':ship+' EGP'}\nTotal: ${total} EGP`);
 
-  // Clear cart after confirming
+  // Clear cart and promo after confirming
   Object.keys(cart).forEach(k=>delete cart[k]);
+  promoApplied=false;
   saveCart();
   renderCart();
 
@@ -776,7 +848,7 @@ function submitOrder(e){
 
 // Sheet manager
 const ov=$('#ov');
-const allSheets=()=>[$('#sheet'),$('#fsheet'),$('#qsheet'),$('#chksheet')];
+const allSheets=()=>[$('#sheet'),$('#fsheet'),$('#qsheet'),$('#sgsheet'),$('#chksheet')];
 function openSheet(el){
   allSheets().forEach(s=>s.classList.remove('on'));
   el.classList.add('on');
@@ -823,6 +895,7 @@ document.addEventListener('click',e=>{
   const f=e.target.closest('[data-f]');
   const l=e.target.closest('.lk');
   const qv=e.target.closest('[data-qv]');
+  const sg=e.target.closest('[data-sg]');
   const add=e.target.closest('[data-add]');
   const fa=e.target.closest('[data-fa]');
   const sz=e.target.closest('[data-sz]');
@@ -838,6 +911,7 @@ document.addEventListener('click',e=>{
     return;
   }
   if(f){F=f.dataset.f;draw();return}
+  if(sg){openSheet($('#sgsheet'));return}
   if(l){e.stopPropagation();toggleLike(+l.dataset.l,l);return}
   if(add){e.stopPropagation();addToCart(+add.dataset.add,'L');return}
   if(fa){addToCart(+fa.dataset.fa,'L');return}
@@ -845,6 +919,7 @@ document.addEventListener('click',e=>{
   if(sz){qvSize=sz.dataset.sz;$$('.sz').forEach(b=>b.classList.toggle('on',b.dataset.sz===qvSize));return}
   if(e.target.closest('#qvAdd')){addToCart(activeQv,qvSize);closeAll();return}
   if(pay){payMethod=pay.dataset.pay;$$('.pay-opt').forEach(b=>b.classList.toggle('on',b.dataset.pay===payMethod));return}
+  if(e.target.closest('#rmPromo')){promoApplied=false;$('#promoIn').value='';renderCart();return}
   if(q){
     const key=q.dataset.q;
     cart[key]=(cart[key]||0)+Number(q.dataset.d);
@@ -871,9 +946,30 @@ document.addEventListener('submit',e=>{
 // Wire controls
 $('#cb').onclick=()=>{renderCart();openSheet($('#sheet'))};
 $('#lkb').onclick=()=>{renderLikes();openSheet($('#fsheet'))};
+$('#sgOpen').onclick=()=>openSheet($('#sgsheet'));
+$('#sortSel').onchange=e=>{sortMode=e.target.value;draw()};
+$('#promoBtn').onclick=()=>{
+  const code=$('#promoIn').value.trim().toUpperCase();
+  if(code==='CLOUD10'){promoApplied=true;renderCart();toast(L==='ar'?'تم تطبيق خصم ١٠٪!':'10% discount applied!')}
+  else{toast(L==='ar'?'كود غير صحيح — جرّب CLOUD10':'Invalid code — try CLOUD10')}
+};
+$('#promoIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#promoBtn').click()}});
 $('#goChk').onclick=openCheckout;
 ov.onclick=closeAll;
-$('#cX').onclick=$('#fX').onclick=$('#qX').onclick=$('#chkX').onclick=closeAll;
+$('#cX').onclick=$('#fX').onclick=$('#qX').onclick=$('#sgX').onclick=$('#chkX').onclick=closeAll;
+$('#toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+addEventListener('scroll',()=>{$('#toTop').classList.toggle('on',scrollY>520)},{passive:true});
+
+// Active navbar link tracking
+const navIo=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const id=en.target.id;
+      $$('.links [data-nav]').forEach(a=>a.classList.toggle('act',a.dataset.nav===id));
+    }
+  });
+},{rootMargin:'-35% 0px -55% 0px'});
+['shop','about','join'].forEach(id=>{const el=document.getElementById(id);if(el)navIo.observe(el)});
 $('#lg').onclick=()=>setL(L==='ar'?'en':'ar');
 $('#th').onclick=()=>{
   const h=document.documentElement;
