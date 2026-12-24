@@ -121,11 +121,11 @@ h2{font-size:clamp(34px,5vw,60px);font-weight:600;letter-spacing:-.02em;line-hei
 .card{padding:12px;animation:pop .65s cubic-bezier(.2,.8,.2,1) both;transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 @keyframes pop{from{opacity:0;transform:translateY(22px) scale(.96)}}
 .card:hover{transform:translateY(-7px)}
-.art{position:relative;aspect-ratio:1/1.05;border-radius:20px;display:grid;place-items:center;border:1px solid var(--st);background:radial-gradient(circle at 50% 35%,var(--g1),transparent 70%),var(--g2);cursor:pointer;overflow:hidden}
-.art svg{width:68%;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 24px 24px var(--sh));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.card:hover .art svg{transform:scale(1.07) rotate(-2.5deg)}
-.tag-pill{position:absolute;top:12px;inset-inline-start:12px;padding:4px 11px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid var(--st);background:var(--g3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--fg)}
-.qv-hint{position:absolute;bottom:12px;inset-inline-end:12px;padding:5px 12px;border-radius:99px;font-size:11px;border:1px solid var(--st);background:var(--g3);color:var(--fg);opacity:0;transform:translateY(6px);transition:.3s}
+.art{position:relative;aspect-ratio:3/4;border-radius:20px;border:1px solid var(--st);background:#121212;cursor:pointer;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .art img{transform:scale(1.06)}
+.tag-pill{position:absolute;top:12px;inset-inline-start:12px;z-index:2;padding:4px 11px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,.2);background:rgba(12,12,12,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f5f5f5}
+.qv-hint{position:absolute;bottom:12px;inset-inline-end:12px;z-index:2;padding:5px 12px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,.22);background:rgba(12,12,12,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f5f5f5;opacity:0;transform:translateY(6px);transition:.3s}
 .art:hover .qv-hint,.art:focus-visible .qv-hint{opacity:1;transform:none}
 .inf{display:flex;justify-content:space-between;align-items:center;padding:14px 6px 4px;gap:8px}
 .inf-txt{min-width:0;cursor:pointer}
@@ -195,8 +195,8 @@ footer .f-links a:hover{color:var(--fg)}
 .ci-m{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
 .ci-m b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ci-m small{display:block;color:var(--mu);font-size:12px}
-.thumb{flex:none;width:58px;height:58px;border-radius:14px;border:1px solid var(--st);background:radial-gradient(circle at 50% 35%,var(--g1),transparent 70%),var(--g2);display:grid;place-items:center}
-.thumb svg{width:78%;stroke-width:3;stroke-linejoin:round}
+.thumb{flex:none;width:58px;height:68px;border-radius:12px;border:1px solid var(--st);background:#121212;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .qty{display:flex;align-items:center;gap:7px;flex:none}
 .qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--st);background:var(--g2);display:grid;place-items:center;font-size:16px;transition:.2s}
 .qty button:hover{background:var(--g1)}
@@ -215,8 +215,8 @@ footer .f-links a:hover{color:var(--fg)}
 
 /* Quick View */
 .qv-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:center}
-.qv-art{aspect-ratio:1/1;border-radius:20px;border:1px solid var(--st);background:radial-gradient(circle at 50% 35%,var(--g1),transparent 70%),var(--g2);display:grid;place-items:center}
-.qv-art svg{width:76%;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 18px 20px var(--sh))}
+.qv-art{aspect-ratio:3/4;border-radius:20px;border:1px solid var(--st);background:#121212;overflow:hidden}
+.qv-art img{width:100%;height:100%;object-fit:cover;display:block}
 .qv-info{display:flex;flex-direction:column;gap:12px}
 .qv-price{font-size:24px;font-weight:600}
 .qv-desc{font-size:14px;color:var(--mu);line-height:1.7}
@@ -491,36 +491,30 @@ const CAT={
 };
 
 const P=[
-  {id:0,ar:'هودي كلاود',en:'Cloud Hoodie',cat:'hoodie',price:1450,v:0,svg:'hd',badge:['الأكثر مبيعاً','Best Seller'],
+  {id:0,ar:'هودي كلاود',en:'Cloud Hoodie',cat:'hoodie',price:1450,img:'assets/cloud-hoodie.jpg',badge:['الأكثر مبيعاً','Best Seller'],
     descAr:'هودي أوفرسايز قطن مصري تقيل ٤٠٠ جرام، مبطّن من جوه بملمس ناعم جداً ومثالي للشتاء والخروج بالليل.',
     descEn:'Oversized 400 GSM Egyptian cotton fleece hoodie with a brushed ultra-soft interior built for cool nights.',
     metaAr:['قطن ٤٠٠ جم','أوفرسايز','جيب كانجارو'],metaEn:['400 GSM Cotton','Oversized','Kangaroo Pocket']},
-  {id:1,ar:'هودي سوستة',en:'Zip-up Hoodie',cat:'hoodie',price:1600,v:1,svg:'zip',badge:['جديد','New'],
+  {id:1,ar:'هودي سوستة',en:'Zip-up Hoodie',cat:'hoodie',price:1600,img:'assets/zip-hoodie.jpg',badge:['جديد','New'],
     descAr:'هودي بسوستة معدنية متينة وقصّة مريحة تتلبس مفتوحة أو مقفولة فوق أي تيشيرت.',
     descEn:'Heavyweight boxy zip-up with a smooth metal zipper, easy to layer open or closed over any tee.',
     metaAr:['سوستة معدن','قطن ٤٠٠ جم','قصّة مريحة'],metaEn:['Metal Zipper','400 GSM Cotton','Boxy Fit']},
-  {id:2,ar:'جاكيت كلاود',en:'Cloud Jacket',cat:'jacket',price:2100,v:2,svg:'jk',badge:['كمية محدودة','Limited'],
+  {id:2,ar:'جاكيت كلاود',en:'Cloud Jacket',cat:'jacket',price:2100,img:'assets/cloud-jacket.jpg',badge:['كمية محدودة','Limited'],
     descAr:'جاكيت ووتربروف خفيف بطبقة خارجية مقاومة للهوا والمطر، وجيوب عملية وتفاصيل نظيفة.',
     descEn:'Lightweight weather-resistant shell jacket with structured collar, wind protection, and clean utilitarian pockets.',
     metaAr:['مقاوم للمطر','مبطّن','جيوب جانبية'],metaEn:['Water Resistant','Lined','Side Pockets']},
-  {id:3,ar:'تيشيرت سادة',en:'Basic Tee',cat:'tee',price:650,v:1,svg:'tee',badge:null,
+  {id:3,ar:'تيشيرت سادة',en:'Basic Tee',cat:'tee',price:650,img:'assets/basic-tee.jpg',badge:null,
     descAr:'تيشيرت أساسي بقطن مصري ناعم ٢٤٠ جرام وقصّة متوازنة لا بتضيق ولا بتبوظ مع الغسيل.',
     descEn:'Everyday 240 GSM combed cotton tee with a structured collar and relaxed drape that holds its shape.',
     metaAr:['قطن ٢٤٠ جم','ياقة ثابتة','قصّة عادية'],metaEn:['240 GSM Cotton','Ribbed Collar','Relaxed Fit']},
-  {id:4,ar:'تيشيرت مطبوع',en:'Printed Tee',cat:'tee',price:590,v:0,svg:'tee-print',badge:null,
+  {id:4,ar:'تيشيرت مطبوع',en:'Printed Tee',cat:'tee',price:590,img:'assets/printed-tee.jpg',badge:null,
     descAr:'تيشيرت كلاود المطبوع بلوجو السحابة المينيمال بطباعة ثابتة مبتتقشرش.',
     descEn:'Minimal Cloud emblem tee with durable soft-hand print that stays crisp wash after wash.',
     metaAr:['طباعة ثابتة','قطن ٢٢٠ جم','أوفرسايز'],metaEn:['Durable Print','220 GSM Cotton','Oversized']},
-  {id:5,ar:'تيشيرت مقلم',en:'Mist Tee',cat:'tee',price:720,v:2,svg:'tee-stripe',badge:['جديد','New'],
+  {id:5,ar:'تيشيرت مقلم',en:'Mist Tee',cat:'tee',price:720,img:'assets/mist-tee.jpg',badge:['جديد','New'],
     descAr:'تيشيرت مقلم بخطوط هادية وملمس خفيف مريح للصيف واللبس اليومي.',
     descEn:'Subtle striped tee crafted from breathable cotton jersey for effortless daily wear.',
     metaAr:['خطوط هادية','قطن خفيف','ملمس ناعم'],metaEn:['Clean Stripes','Breathable Cotton','Soft Touch']}
-];
-
-const V=[
-  ['var(--fg)','var(--fg)','var(--bg)'],
-  ['var(--g1)','var(--fg)','var(--fg)'],
-  ['#787878','var(--fg)','var(--bg)']
 ];
 
 const GOVS_AR=['القاهرة','الجيزة','الإسكندرية','الدقهلية','الشرقية','الغربية','المنوفية','القليوبية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','مطروح'];
@@ -551,9 +545,9 @@ function saveCart(){try{localStorage.setItem('cloud-cart',JSON.stringify(cart))}
 function saveLikes(){try{localStorage.setItem('cloud-likes',JSON.stringify([...likes]))}catch(e){}}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2300)}
 
-function svgMarkup(p,cls=''){
-  const v=V[p.v];
-  return `<svg class="${cls}" viewBox="0 0 200 200" style="fill:${v[0]};stroke:${v[1]};--d:${v[2]}" aria-hidden="true"><use href="#${p.svg}"/></svg>`;
+function svgMarkup(p,eager=false){
+  const alt=L==='ar'?p.ar:p.en;
+  return `<img src="${p.img}" alt="${alt}" loading="${eager?'eager':'lazy'}" decoding="async">`;
 }
 
 function addToCart(id,size='L'){
@@ -683,7 +677,7 @@ function renderQuickView(){
   const szBtns=SIZES.map(s=>`<button type="button" class="sz${s===qvSize?' on':''}" data-sz="${s}">${s}</button>`).join('');
   $('#qBody').innerHTML=`
     <div class="qv-grid">
-      <div class="qv-art">${svgMarkup(p)}</div>
+      <div class="qv-art">${svgMarkup(p,true)}</div>
       <div class="qv-info">
         <div class="qv-price">${money(p.price)}</div>
         <p class="qv-desc">${L==='ar'?p.descAr:p.descEn}</p>
