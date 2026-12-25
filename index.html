@@ -244,14 +244,10 @@ footer .f-links a:hover{color:var(--fg)}
 .done-ico{width:64px;height:64px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:30px}
 .done-code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:15px;padding:6px 14px;border-radius:99px;border:1px solid var(--st);background:var(--g2);letter-spacing:.08em}
 
-/* Hero trust strip & scroll cue */
+/* Hero trust strip */
 .hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:26px;font-size:13px;color:var(--mu);animation:fade 1.2s 1.25s both}
 .hero-meta span{display:inline-flex;align-items:center;gap:6px}
 .hero-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--fg);opacity:.5}
-.scroll-cue{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);left:50%;transform:translateX(-50%);z-index:2;display:grid;place-items:center;width:34px;height:52px;border-radius:99px;border:1px solid var(--st);background:var(--g2);color:var(--mu);transition:.3s;animation:fade 1.4s 1.5s both}
-.scroll-cue:hover{color:var(--fg);border-color:var(--fg)}
-.scroll-cue i{display:block;width:3px;height:9px;border-radius:99px;background:currentColor;animation:scDot 1.8s ease-in-out infinite}
-@keyframes scDot{0%{transform:translateY(-7px);opacity:0}35%{opacity:1}100%{transform:translateY(8px);opacity:0}}
 
 /* Collection toolbar extras */
 .col-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -365,7 +361,6 @@ footer .f-links a:hover{color:var(--fg)}
     <span data-en="2-Day Delivery">توصيل خلال يومين</span>
     <span data-en="Code: CLOUD10 (10% off)">كود خصم: CLOUD10</span>
   </div>
-  <a href="#shop" data-go="shop" class="scroll-cue" aria-label="Scroll to collection"><i></i></a>
 </header>
 
 <!-- Collection -->
