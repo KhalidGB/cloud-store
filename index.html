@@ -88,7 +88,7 @@ nav.glass{position:fixed;top:calc(env(safe-area-inset-top,0px) + 46px);left:50%;
 /* Hero */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 20px 70px}
 .rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;color:var(--fg);-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 94%);mask-image:linear-gradient(to bottom,#000 70%,transparent 97%)}
-.hero>*:not(.rain):not(.lens):not(.scroll-cue){position:relative;z-index:1}
+.hero>*:not(.rain):not(.lens){position:relative;z-index:1}
 .wm{font-size:clamp(84px,24vw,310px);font-weight:600;line-height:.95;letter-spacing:-.06em;background:linear-gradient(180deg,var(--fg) 25%,var(--mu));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;animation:rise 1.6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;filter:blur(28px);transform:scale(.94)}}
 .tag{font-size:clamp(18px,2.6vw,28px);font-weight:300;color:var(--mu);margin-top:8px;animation:fade 1.1s .7s both}
@@ -244,14 +244,10 @@ footer .f-links a:hover{color:var(--fg)}
 .done-ico{width:64px;height:64px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:30px}
 .done-code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:15px;padding:6px 14px;border-radius:99px;border:1px solid var(--st);background:var(--g2);letter-spacing:.08em}
 
-/* Hero trust strip & scroll cue */
+/* Hero trust strip */
 .hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:26px;font-size:13px;color:var(--mu);animation:fade 1.2s 1.25s both}
 .hero-meta span{display:inline-flex;align-items:center;gap:6px}
 .hero-meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--fg);opacity:.5}
-.scroll-cue{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);left:0;right:0;margin-inline:auto;z-index:2;display:grid;place-items:center;width:34px;height:52px;border-radius:99px;border:1px solid var(--st);background:var(--g2);color:var(--mu);transition:.3s;animation:fade 1.4s 1.5s both}
-.scroll-cue:hover{color:var(--fg);border-color:var(--fg)}
-.scroll-cue i{display:block;width:3px;height:9px;border-radius:99px;background:currentColor;animation:scDot 1.8s ease-in-out infinite}
-@keyframes scDot{0%{transform:translateY(-7px);opacity:0}35%{opacity:1}100%{transform:translateY(8px);opacity:0}}
 
 /* Collection toolbar extras */
 .col-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -365,7 +361,6 @@ footer .f-links a:hover{color:var(--fg)}
     <span data-en="2-Day Delivery">توصيل خلال يومين</span>
     <span data-en="Code: CLOUD10 (10% off)">كود خصم: CLOUD10</span>
   </div>
-  <a href="#shop" data-go="shop" class="scroll-cue" aria-label="Scroll to collection"><i></i></a>
 </header>
 
 <!-- Collection -->
